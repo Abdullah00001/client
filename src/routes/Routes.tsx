@@ -5,6 +5,7 @@ import Signup from "@/pages/Signup";
 import Dashboard from "@/pages/Dashboard";
 import Main from "@/layouts/Main";
 import Chat from "@/pages/Chat";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
 
 const router = createBrowserRouter([
   {
@@ -14,6 +15,10 @@ const router = createBrowserRouter([
   {
     path: "/login",
     element: <Login />,
+  },
+  {
+    path: "/privacy-policy",
+    element: <PrivacyPolicy />,
   },
   {
     path: "/signup",
