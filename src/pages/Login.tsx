@@ -149,9 +149,9 @@ export default function Login() {
         {/* Footer Text */}
         <p className="text-center text-sm text-gray-500 mt-8">
           By signing in, you agree to our{" "}
-          <a href="#" className="text-gray-400 hover:text-gray-300 underline">
+          <Link to="/" className="text-gray-400 hover:text-gray-300 underline">
             Terms
-          </a>{" "}
+          </Link>{" "}
           and{" "}
           <a href="#" className="text-gray-400 hover:text-gray-300 underline">
             Privacy Policy
