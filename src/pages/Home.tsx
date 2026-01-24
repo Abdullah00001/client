@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Zap, Shield, Sparkles } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useNavigate } from "react-router";
+import { Link } from "react-router-dom";
 
 export default function Home() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -68,23 +69,30 @@ export default function Home() {
 
       {/* Navigation */}
       <nav className="relative z-10 px-6 py-6 flex items-center justify-between max-w-7xl mx-auto">
-        <div className="flex items-center gap-2">
-          <img src="/messenger.png" alt="Lite Chat Logo" className="w-8 h-8" />
-          <span
-            className="text-2xl font-bold tracking-tight"
-            style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
-          >
-            Lite Chat
-          </span>
-        </div>
+        <Link to={"/"}>
+          <div className="flex items-center gap-2">
+            <img
+              src="/messenger.png"
+              alt="Lite Chat Logo"
+              className="w-8 h-8"
+            />
+            <span
+              className="text-2xl font-bold tracking-tight"
+              style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
+            >
+              Lite Chat
+            </span>
+          </div>
+        </Link>
         <div className="flex items-center gap-4">
-          <Button
-          variant={"ghost"}
-            onClick={() => navigate("/login")}
-            className="text-gray-300 bg-none hover:text-white hover:bg-orange-600"
-          >
-            Login
-          </Button>
+          <Link to={"/login"}>
+            <Button
+              variant={"ghost"}
+              className="text-gray-300 hover:text-white hover:bg-orange-600"
+            >
+              Login
+            </Button>
+          </Link>
           <Button
             onClick={() => navigate("/login")}
             className="bg-orange-600 hover:bg-orange-700 text-white font-medium px-6"
@@ -301,17 +309,16 @@ export default function Home() {
       {/* Footer */}
       <footer className="relative z-10 px-6 py-12 border-t border-gray-800 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div
-            onClick={() => navigate("/")}
-            className="flex items-center gap-2 cursor-pointer"
-          >
-            <img
-              src="/messenger.png"
-              alt="Lite Chat Logo"
-              className="w-7 h-7"
-            />
-            <span className="text-lg font-bold">Lite Chat</span>
-          </div>
+          <Link to={"/"}>
+            <div className="flex items-center gap-2 cursor-pointer">
+              <img
+                src="/messenger.png"
+                alt="Lite Chat Logo"
+                className="w-7 h-7"
+              />
+              <span className="text-lg font-bold">Lite Chat</span>
+            </div>
+          </Link>
           <p className="text-gray-500 text-sm">
             © 2026 Lite Chat. Simple messaging for everyone.
           </p>
