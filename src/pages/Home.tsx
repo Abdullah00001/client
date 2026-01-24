@@ -2,10 +2,12 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Zap, Shield, Sparkles } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useNavigate } from "react-router";
 
 export default function Home() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [scrollY, setScrollY] = useState(0);
+  const navigate = useNavigate();
   usePageMeta({ title: "Lite Chat", description: "Welcome to the Home Page" });
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -77,12 +79,16 @@ export default function Home() {
         </div>
         <div className="flex items-center gap-4">
           <Button
-            variant="ghost"
-            className="text-gray-300 hover:text-white hover:bg-white/5"
+          variant={"ghost"}
+            onClick={() => navigate("/login")}
+            className="text-gray-300 bg-none hover:text-white hover:bg-orange-600"
           >
-            Sign In
+            Login
           </Button>
-          <Button className="bg-orange-600 hover:bg-orange-700 text-white font-medium px-6">
+          <Button
+            onClick={() => navigate("/login")}
+            className="bg-orange-600 hover:bg-orange-700 text-white font-medium px-6"
+          >
             Get Started
           </Button>
         </div>
@@ -147,6 +153,7 @@ export default function Home() {
             }}
           >
             <Button
+              onClick={() => navigate("/login")}
               size="lg"
               className="bg-orange-600 hover:bg-orange-700 text-white font-semibold px-8 py-6 text-lg group"
             >
@@ -276,6 +283,7 @@ export default function Home() {
               better chat experience.
             </p>
             <Button
+              onClick={() => navigate("/login")}
               size="lg"
               className="bg-white text-orange-600 hover:bg-gray-100 font-semibold px-8 py-6 text-lg group"
             >
@@ -293,7 +301,10 @@ export default function Home() {
       {/* Footer */}
       <footer className="relative z-10 px-6 py-12 border-t border-gray-800 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
+          <div
+            onClick={() => navigate("/")}
+            className="flex items-center gap-2 cursor-pointer"
+          >
             <img
               src="/messenger.png"
               alt="Lite Chat Logo"
