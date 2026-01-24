@@ -1,5 +1,5 @@
 import { type FC } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   Shield,
@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 const PrivacyPolicy: FC = () => {
+  const navigate = useNavigate();
   const sections = [
     {
       icon: <FileText className="w-5 h-5" />,
@@ -261,13 +262,13 @@ const PrivacyPolicy: FC = () => {
       {/* Header */}
       <header className="relative border-b border-zinc-800 bg-zinc-900/50 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-6 py-4">
-          <Link
-            to="/"
+          <button
+            onClick={() => navigate(-1)}
             className="inline-flex items-center gap-2 text-zinc-400 hover:text-zinc-100 transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            <span className="text-sm font-medium">Back to Home</span>
-          </Link>
+            <span className="text-sm font-medium">Back</span>
+          </button>
         </div>
       </header>
 
